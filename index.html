@@ -23,7 +23,7 @@
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
-  "dateModified": "2026-11-26",
+  "dateModified": "2026-11-29",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -34,6 +34,46 @@
     "name": "US SmartMoney Hub",
     "url": "https://dinhduy2702.github.io/us-finance-toolkit-hub/"
   }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the official 2026 federal Long-Term Capital Gains tax brackets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under IRS Revenue Procedure 2025-32 (Section .03), the 2026 0% Long-Term Capital Gains rate applies up to $49,450 in taxable income for Single filers, $98,900 for Married Filing Jointly, and $66,200 for Head of Household. The 15% bracket runs up to $545,500 (Single), $613,700 (Married Joint), and $579,600 (HOH), with 20% above those thresholds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When does the 3.8% Net Investment Income Tax (NIIT) apply in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 3.8% NIIT surtax (IRC Section 1411) applies to the lesser of your net investment income or the amount your Modified Adjusted Gross Income (MAGI) exceeds $200,000 for Single/HOH filers or $250,000 for Married Filing Jointly. These statutory thresholds are not indexed for inflation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much primary home profit is tax-free under Section 121 in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you owned and lived in your primary residence for at least 2 of the last 5 years before closing, IRS Section 121 excludes up to $250,000 of capital gain for Single filers or $500,000 for Married Filing Jointly. Documented capital improvements and selling costs further reduce taxable gain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Tax-Loss Harvesting reduce my 2026 capital gains tax bill?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Selling losing stock or crypto positions before December 31 offsets realized capital gains dollar-for-dollar (highest-tax Short-Term gains first). If total losses exceed gains, you can deduct up to $3,000 against ordinary W-2 income per year and carry remaining losses forward indefinitely, provided you respect the 30-day Wash-Sale rule on stocks."
+      }
+    }
+  ]
 }
   </script>
   <link rel="canonical" href="https://dinhduy2702.github.io/us-capgain-tax-calculator/">
@@ -203,6 +243,7 @@
           </div>
 
           <div class="insight-box" id="stInsightBox"></div>
+          <div class="scenario-box" id="stTlhBox"></div>
           <div class="result-cta-card" data-result-cta="stocks"></div>
         </div>
       </div>
@@ -459,6 +500,92 @@
             </thead>
             <tbody id="wtTableBody"></tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEO QUICK ANSWER, 2026 IRS STATIC REFERENCE TABLE & FAQ -->
+    <section class="geo-reference-section" aria-label="2026 US capital gains brackets and FAQ">
+      <div class="card geo-answer-card">
+        <span class="offer-badge">2026 Quick Answer</span>
+        <h2 class="card-heading" style="margin-top:0.35rem;">2026 Federal Capital Gains Tax Rates &amp; 0% Bracket Thresholds</h2>
+        <p class="geo-answer-text">
+          For tax year 2026 (IRS Rev. Proc. 2025-32 &amp; IR-2025-103), Long-Term Capital Gains (&gt;1 year) are taxed at <strong>0%</strong> up to <strong>$49,450</strong> Single / <strong>$98,900</strong> Married Joint taxable income (after the $16,100 / $32,200 standard deduction), <strong>15%</strong> up to $545,500 / $613,700, and <strong>20%</strong> above—plus <strong>3.8% NIIT</strong> over $200k/$250k MAGI.
+        </p>
+      </div>
+
+      <div class="card geo-table-card">
+        <div class="table-header-row">
+          <div>
+            <h2 class="card-heading">Official 2026 IRS Long-Term Capital Gains Brackets &amp; NIIT</h2>
+            <p class="card-sub" style="margin-bottom:0;">Verified against IRS Rev. Proc. 2025-32 (Page 13, Sec. .03) &amp; IRC Sec. 1411 for Tax Year 2026.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table geo-num-table" aria-label="2026 federal long-term capital gains brackets">
+            <thead>
+              <tr>
+                <th>2026 Federal LTCG Rate</th>
+                <th class="num">Single (Taxable)</th>
+                <th class="num">Married Joint (Taxable)</th>
+                <th class="num">Head of Household</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0% Long-Term Rate</td>
+                <td class="num tabular">$0 &ndash; $49,450</td>
+                <td class="num tabular">$0 &ndash; $98,900</td>
+                <td class="num tabular">$0 &ndash; $66,200</td>
+              </tr>
+              <tr>
+                <td>15% Long-Term Rate</td>
+                <td class="num tabular">$49,451 &ndash; $545,500</td>
+                <td class="num tabular">$98,901 &ndash; $613,700</td>
+                <td class="num tabular">$66,201 &ndash; $579,600</td>
+              </tr>
+              <tr>
+                <td>20% Long-Term Rate</td>
+                <td class="num tabular">Over $545,500</td>
+                <td class="num tabular">Over $613,700</td>
+                <td class="num tabular">Over $579,600</td>
+              </tr>
+              <tr>
+                <td>2026 Standard Deduction (IRS IR-2025-103)</td>
+                <td class="num tabular">$16,100</td>
+                <td class="num tabular">$32,200</td>
+                <td class="num tabular">$24,150</td>
+              </tr>
+              <tr>
+                <td>3.8% NIIT Surtax MAGI Threshold</td>
+                <td class="num tabular">Over $200,000</td>
+                <td class="num tabular">Over $250,000</td>
+                <td class="num tabular">Over $200,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card geo-faq-card">
+        <h2 class="card-heading">Frequently Asked Questions (2026 Capital Gains, Real Estate &amp; TLH)</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What are the official 2026 federal Long-Term Capital Gains tax brackets?</summary>
+            <p>Under IRS Revenue Procedure 2025-32 (Section .03), the 2026 0% Long-Term Capital Gains rate applies up to $49,450 in taxable income for Single filers, $98,900 for Married Filing Jointly, and $66,200 for Head of Household. The 15% bracket runs up to $545,500 (Single), $613,700 (Married Joint), and $579,600 (HOH), with 20% above those thresholds.</p>
+          </details>
+          <details class="faq-item">
+            <summary>When does the 3.8% Net Investment Income Tax (NIIT) apply in 2026?</summary>
+            <p>The 3.8% NIIT surtax (IRC Section 1411) applies to the lesser of your net investment income or the amount your Modified Adjusted Gross Income (MAGI) exceeds $200,000 for Single/HOH filers or $250,000 for Married Filing Jointly. These statutory thresholds are not indexed for inflation.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How much primary home profit is tax-free under Section 121 in 2026?</summary>
+            <p>If you owned and lived in your primary residence for at least 2 of the last 5 years before closing, IRS Section 121 excludes up to $250,000 of capital gain for Single filers or $500,000 for Married Filing Jointly. Documented capital improvements and selling costs further reduce taxable gain.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does Tax-Loss Harvesting reduce my 2026 capital gains tax bill?</summary>
+            <p>Selling losing stock or crypto positions before December 31 offsets realized capital gains dollar-for-dollar (highest-tax Short-Term gains first). If total losses exceed gains, you can deduct up to $3,000 against ordinary W-2 income per year and carry remaining losses forward indefinitely, provided you respect the 30-day Wash-Sale rule on stocks.</p>
+          </details>
         </div>
       </div>
     </section>

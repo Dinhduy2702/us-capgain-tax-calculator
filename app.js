@@ -24,8 +24,8 @@
       { upTo: Infinity, rate: 0.20 }
     ],
     hoh: [
-      { upTo: 64750, rate: 0.00 },
-      { upTo: 566700, rate: 0.15 },
+      { upTo: 66200, rate: 0.00 },
+      { upTo: 579600, rate: 0.15 },
       { upTo: Infinity, rate: 0.20 }
     ]
   };
@@ -77,6 +77,10 @@
       {
         label: "Primary Home (Married · $500k Sec 121)",
         values: { reType: "primary", reFiling: "married", reState: "CA", reIncome: 160000, reBuy: 420000, reImprove: 45000, reSell: 980000, reSellCostPct: 6, reDeprec: 0 }
+      },
+      {
+        label: "Primary Home (Single · $250k Sec 121 · CA)",
+        values: { reType: "primary", reFiling: "single", reState: "CA", reIncome: 140000, reBuy: 480000, reImprove: 35000, reSell: 850000, reSellCostPct: 6, reDeprec: 0 }
       },
       {
         label: "Rental Sale + $65k Depreciation (CA)",
@@ -371,6 +375,53 @@
       insightHtml = `<strong>2026 Tax Verdict (${activeRes.state.note}):</strong> ${holdNote}${tlhNote}${niitNote}`;
     }
     $("stInsightBox").innerHTML = insightHtml;
+
+    // Tax-Loss Harvesting Accelerator (Current vs +$5k Loss vs +$15k Loss)
+    const tlhBox = $("stTlhBox");
+    if (tlhBox) {
+      const baseTax = activeRes.totalTax;
+      const evalWithLoss = (extraLoss) => {
+        const newLoss = loss + extraLoss;
+        const newNet = Math.max(0, grossGain - newLoss);
+        return evaluateTradeTax(newNet, income, filing, stateCode, isLong).totalTax;
+      };
+      const scenarios = [
+        { label: "Current Plan", lossVal: loss, tax: baseTax, isBase: true },
+        { label: "+$5,000 Loss Harvest", lossVal: loss + 5000, tax: evalWithLoss(5000), isBase: false },
+        { label: "+$15,000 Loss Harvest", lossVal: loss + 15000, tax: evalWithLoss(15000), isBase: false }
+      ];
+      const maxTax = Math.max(1, ...scenarios.map((s) => s.tax));
+      tlhBox.innerHTML = `
+        <div class="scen-head">
+          <strong>Tax-Loss Harvesting Accelerator: How Much Tax Can You Cut Before Dec 31?</strong>
+          <span class="scen-sub">Compare offsetting realized gains with +$5,000 or +$15,000 in harvested losses (${stateCode}).</span>
+        </div>
+        <div class="scen-rows">
+          ${scenarios.map((s) => {
+            const saved = !s.isBase ? Math.max(0, baseTax - s.tax) : 0;
+            const pct = maxTax > 0 ? Math.max(6, Math.min(100, (s.tax / maxTax) * 100)) : 6;
+            const saveBadge = !s.isBase && saved > 0 ? `<span class="scen-save">Save ${fmtUSD(saved)}</span>` : "";
+            const applyBtn = !s.isBase ? `<button type="button" class="scen-apply" data-apply-loss="${Math.round(s.lossVal)}">Use ${fmtUSD(s.lossVal)} Loss</button>` : `<span class="scen-tag">Active</span>`;
+            return `
+              <div class="scen-row">
+                <div class="scen-row-top">
+                  <span><strong>${s.label}</strong> (${fmtUSD(s.lossVal)} loss)</span>
+                  <span class="tabular scen-meta">Tax: ${fmtUSD(s.tax)} ${saveBadge} ${applyBtn}</span>
+                </div>
+                <div class="cbar-track"><div class="cbar-fill" style="width:${pct.toFixed(1)}%; background:${s.isBase ? "var(--accent-navy, #1e3a8a)" : "var(--accent-emerald, #0f766e)"};"></div></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      tlhBox.querySelectorAll("[data-apply-loss]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $("stLoss").value = btn.dataset.applyLoss;
+          computeStocks();
+          showToast(`Applied ${fmtUSD(btn.dataset.applyLoss)} harvested capital loss`);
+        });
+      });
+    }
 
     // Comparison table
     const rows = [

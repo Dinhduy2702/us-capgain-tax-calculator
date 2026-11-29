@@ -17,8 +17,8 @@ window.CAPGAIN_CONFIG = {
     retireSmartUrl: "https://dinhduy2702.github.io/us-retiresmart-planner/",
     equityOfferUrl: "https://dinhduy2702.github.io/us-equity-offer-calculator/",
     gumroadWealthOs: {
-      label: "Get Wealth OS ($0 Lite / $19 Full)",
-      url: "https://897833387907.gumroad.com/l/us-personal-finance-wealth-os-2026"
+      label: "Type 0 for Free Lite ($0 / $19 Full)",
+      url: "https://897833387907.gumroad.com/l/us-personal-finance-wealth-os-2026?utm_source=web&utm_medium=capgain&utm_campaign=sp10-eco-lite"
     }
   },
   affiliates: [
@@ -27,11 +27,11 @@ window.CAPGAIN_CONFIG = {
       context: ["stocks", "realestate", "wait"],
       badge: "0% Tax Bracket",
       title: "Tax-Gain Harvesting inside the 2026 0% LTCG Bracket",
-      summary: "Single filers up to $48,350 and Married couples up to $96,700 in taxable income pay 0% federal tax on Long-Term Capital Gains.",
+      summary: "Single filers up to $49,450 and Married couples up to $98,900 in taxable income pay 0% federal tax on Long-Term Capital Gains (IRS Rev. Proc. 2025-32).",
       ctaLabel: "Open 0% LTCG Playbook",
       checklistTitle: "0% LTCG Bracket Harvesting Checklist",
       checklist: [
-        "Remember the 0% threshold applies to Taxable Income (after the $15,000 Single / $30,000 Married standard deduction).",
+        "Remember the 0% threshold applies to Taxable Income (after the 2026 $16,100 Single / $32,200 Married standard deduction).",
         "In a low-income gap year or early retirement, sell appreciated long-term stocks and immediately rebuy them to step up cost basis tax-free.",
         "There is NO Wash-Sale rule on capital GAINS — you can rebuy the exact same ETF seconds later.",
         "Always check your state tax rules first (CA/NY still tax capital gains as ordinary state income even if federal tax is 0%)."

@@ -1,10 +1,52 @@
 /**
- * Dynamic Result-Driven CTA Engine (R&D Upgrade — 2026 CRO Standard)
- * Automatically personalizes inline Gumroad CTAs with the exact live numbers calculated by the user.
+ * Dynamic Result-Driven CTA Engine (2026 CRO Standard — SP10 CapGain US)
+ * Personalizes inline Gumroad CTAs with live calculated numbers + "Type 0 for Free Lite"
+ * + UTM tracking + GoatCounter event:true firing on click.
  */
 (function () {
   "use strict";
-  const RULES = [{"slot": "stocks", "id": "stNetProceeds", "tpl": "Track {val} net proceeds, 366-day lots & TLH", "sub": "Free $0 Lite available · Zero monthly subscriptions — Portfolio & Net Worth Google Sheet.", "btn": "Get Wealth OS ($0 / $19) &rarr;", "url": "https://897833387907.gumroad.com/l/us-personal-finance-wealth-os-2026"}, {"slot": "realestate", "id": "reNetCash", "tpl": "Track {val} sale equity, Schedule E & 1031 deals", "sub": "Free $0 Lite available · Zero monthly subscriptions — Rental Property & BRRRR Google Sheet.", "btn": "Get Rental OS ($0 / $24) &rarr;", "url": "https://897833387907.gumroad.com/l/us-rental-property-schedule-e-brrrr-os-2026"}, {"slot": "wait", "id": "wtBreakevenDrop", "tpl": "Use your {val} cushion & log 366-day lots", "sub": "Save $14 · Combine FULL Wealth OS ($19) + FULL 1099 Tax OS ($24) for $29.", "btn": "Get Bundle ($29 · Save $14) &rarr;", "url": "https://897833387907.gumroad.com/l/us-money-1099-tax-bundle-2026"}];
+  const UTM = "?utm_source=web&utm_medium=capgain&utm_campaign=sp10-result-cta";
+  const RULES = [
+    {
+      slot: "stocks",
+      id: "stNetProceeds",
+      evSlug: "gumroad-lite-stocks",
+      tpl: "Track your {val} net proceeds, 366-day lots & TLH",
+      sub: "Type 0 for Free Lite ($0) or $19 Full Wealth OS · Zero subscriptions — tax-lot countdown, realized losses & net worth Google Sheet.",
+      btn: "Type 0 for Free Lite &rarr;",
+      url: "https://897833387907.gumroad.com/l/us-personal-finance-wealth-os-2026" + UTM
+    },
+    {
+      slot: "realestate",
+      id: "reNetCash",
+      evSlug: "gumroad-lite-realestate",
+      tpl: "Track your {val} sale equity, Schedule E & 1031 deals",
+      sub: "Type 0 for Free Lite ($0) or $24 Full Rental Property OS · Zero subscriptions — basis improvements, depreciation & 1031 log.",
+      btn: "Type 0 for Free Lite &rarr;",
+      url: "https://897833387907.gumroad.com/l/us-rental-property-schedule-e-brrrr-os-2026" + UTM
+    },
+    {
+      slot: "wait",
+      id: "wtBreakevenDrop",
+      evSlug: "gumroad-lite-wait",
+      tpl: "Use your {val} cushion & track 366-day holding dates",
+      sub: "Type 0 for Free Lite ($0) or $19 Full Wealth OS · Zero subscriptions — flags which stock/crypto lots cross into Long-Term rates.",
+      btn: "Type 0 for Free Lite &rarr;",
+      url: "https://897833387907.gumroad.com/l/us-personal-finance-wealth-os-2026" + UTM
+    }
+  ];
+
+  function trackCtaClick(rule, valText) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({
+          path: "click/capgain/" + rule.evSlug,
+          title: "CapGain CTA " + rule.slot + " (" + valText + ")",
+          event: true
+        });
+      }
+    } catch (_) {}
+  }
 
   function syncRule(rule) {
     const src = document.getElementById(rule.id);
@@ -13,16 +55,24 @@
     const raw = (src.textContent || "").trim();
     if (!raw) return;
     const headline = rule.tpl.replace("{val}", raw);
-    if (box.dataset.lastDynamicHeadline === headline) return;
+    if (box.dataset.lastDynamicHeadline === headline && box.querySelector('[data-sp10-cta-link="1"]')) return;
     box.dataset.lastDynamicHeadline = headline;
     box.innerHTML =
       '<div class="result-cta-copy">' +
+        '<span class="result-cta-kicker">Optional Google Sheets Companion</span>' +
         '<strong>' + headline + '</strong>' +
-        '<span style="display:block;font-size:0.8rem;color:var(--text-secondary);margin-top:0.15rem;">' + rule.sub + '</span>' +
+        '<span class="result-cta-sub">' + rule.sub + '</span>' +
       '</div>' +
-      '<div class="result-cta-action" style="flex-shrink:0;">' +
-        '<a class="btn btn-primary btn-sm" href="' + rule.url + '" target="_blank" rel="noopener noreferrer">' + rule.btn + '</a>' +
+      '<div class="result-cta-action">' +
+        '<a class="btn btn-primary btn-sm" data-sp10-cta-link="1" href="' + rule.url + '" target="_blank" rel="noopener noreferrer">' + rule.btn + '</a>' +
       '</div>';
+
+    const link = box.querySelector('[data-sp10-cta-link="1"]');
+    if (link) {
+      link.addEventListener("click", function () {
+        trackCtaClick(rule, raw);
+      });
+    }
   }
 
   function syncAll() {
