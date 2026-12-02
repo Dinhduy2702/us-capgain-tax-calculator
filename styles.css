@@ -1458,3 +1458,15 @@ button:disabled {
   line-height: 1.55;
   color: var(--text-secondary);
 }
+
+/* V4 Red Team UX Touch Target Standard (>= 44px) */
+button, a.btn, input[type="submit"], .btn, .btn-sm, .tool-tab, .nav-tab, .layer-btn, .local-preset-btn {
+  min-height: 44px !important;
+  height: auto !important;
+  box-sizing: border-box;
+}
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
